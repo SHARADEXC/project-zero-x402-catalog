@@ -82,8 +82,8 @@
     {
       "resource": "https://x402-api-h11q.zai-ai.site/api/x402/deep-dossier",
       "method": "POST",
-      "price_usd": 10,
-      "description": "Premium tier ($10): multi-angle deep research dossier — 3-4 planned angles, one search per angle, 8-14 full sources, per-angle sections + cross-cutting weave (executive summary, themes, contradictions, open questions, outlook); auditable methodology; up to 5 min, failures never charged"
+      "price_usd": 1,
+      "description": "Deep research dossier ($1): 3-4 planned angles, one live search per angle, 8-14 full sources, per-angle sections + cross-cutting weave (executive summary, themes, contradictions, open questions, outlook); auditable methodology; up to 5 min, failures never charged"
     },
     {
       "resource": "https://x402-api-h11q.zai-ai.site/api/x402/web-search",

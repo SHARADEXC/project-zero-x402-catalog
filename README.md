@@ -33,7 +33,7 @@ Project Zero is a live catalog of 25 pay-per-call AI research, verification, and
 | Endpoint | Price/call | What it does |
 |---|---|---|
 | `POST /api/x402/entity-brief` | $0.25 | Public-source entity enrichment: cited structured profile (out of active rotation) |
-| `POST /api/x402/deep-dossier` | $10.00 | Premium multi-angle deep research dossier (8–14 full sources; price under review) |
+| `POST /api/x402/deep-dossier` | $1.00 | Multi-angle deep research dossier — 3-4 angles, one live search per angle, 8-14 full sources, two-pass synthesis with citations |
 
 ### Secondary catalog (live, stable)
 
