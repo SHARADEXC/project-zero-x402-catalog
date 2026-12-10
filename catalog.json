@@ -1,0 +1,175 @@
+{
+  "x402": "v2",
+  "resource_origin": "https://x402-api-h11q.zai-ai.site",
+  "accepts": [
+    {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "asset_symbol": "USDC",
+      "pay_to": "0x40560Fa6E0908932Ab8F7bf8B2AFA18533e044Cc"
+    }
+  ],
+  "facilitator": "https://facilitator.payai.network",
+  "payment_mechanism": "Unauthenticated call -> 402 challenge (base64url PaymentRequired payload) -> sign EIP-3009 USDC authorization -> retry with X-PAYMENT header -> facilitator verifies and settles on-chain after the handler returns success. Failed or invalid calls are never charged.",
+  "resources": [
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/research-pass",
+      "method": "POST",
+      "price_usd": 0.05,
+      "description": "FLAGSHIP BUNDLE: one call, one receipt — cited quick answer + independent fact-check (verifies its own answer by default; pass a claim to target verification) + full ranked source list; engine failures are never charged"
+    },
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/wallet-balance",
+      "method": "GET",
+      "price_usd": 0.001,
+      "description": "Live native-asset balance for any address (public RPCs)"
+    },
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/quick-brief",
+      "method": "POST",
+      "price_usd": 0.01,
+      "description": "Snippet-level cited digest from one live web search (~seconds; confidence capped at medium by design)"
+    },
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/research-brief",
+      "method": "POST",
+      "price_usd": 0.05,
+      "description": "Cited research brief synthesized from 3-6 live web sources (summary, per-claim sourced key findings, confidence, caveats)"
+    },
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/fact-check",
+      "method": "POST",
+      "price_usd": 0.02,
+      "description": "Verify a claim against live web evidence: verdict with per-evidence stance + citations (3-6 full pages read; never guesses)"
+    },
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/url-digest",
+      "method": "POST",
+      "price_usd": 0.02,
+      "description": "Structured digest of one live page: page type, summary, key points, entities, verbatim quotes (server-verified)"
+    },
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/qa-answer",
+      "method": "POST",
+      "price_usd": 0.02,
+      "description": "Answer one question grounded ONLY in one live page (verbatim citations; found_in_page=false when not answered)"
+    },
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/market-pulse",
+      "method": "POST",
+      "price_usd": 0.03,
+      "description": "Cited live snapshot of a crypto asset/sector: price context, momentum with evidence, drivers, risks (informational only)"
+    },
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/image-brief",
+      "method": "POST",
+      "price_usd": 0.03,
+      "description": "Vision-language analysis of one image: description, objects, text-in-image transcription, style, colors, uses"
+    },
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/data-extract",
+      "method": "POST",
+      "price_usd": 0.04,
+      "description": "Extract up to 6 requested fields from one live page as JSON (verbatim-verified evidence or honest null)"
+    },
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/compare-brief",
+      "method": "POST",
+      "price_usd": 0.05,
+      "description": "Cited head-to-head comparison of 2-4 subjects: matrix + key differences (insufficient_data labeled honestly)"
+    },
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/deep-dossier",
+      "method": "POST",
+      "price_usd": 10,
+      "description": "Premium tier ($10): multi-angle deep research dossier — 3-4 planned angles, one search per angle, 8-14 full sources, per-angle sections + cross-cutting weave (executive summary, themes, contradictions, open questions, outlook); auditable methodology; up to 5 min, failures never charged"
+    },
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/web-search",
+      "method": "POST",
+      "price_usd": 0.005,
+      "description": "RAW ranked web search results (url/title/snippet/host/date, provider ranking order, no LLM) — the highest-volume lane of agentic commerce; count=0 is a truthful answer"
+    },
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/page-read",
+      "method": "POST",
+      "price_usd": 0.01,
+      "description": "RAW page text extraction — the live page's own content (markup stripped) up to your max_chars, without a browser; truncated flag + exact char count reported"
+    },
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/speech-synth",
+      "method": "POST",
+      "price_usd": 0.02,
+      "description": "Text-to-speech: text in (<=1024 chars/utterance), natural audio out as base64 (mp3/wav, 7 voices, 0.5-2x speed); actual bytes and format reported"
+    },
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/transcribe",
+      "method": "POST",
+      "price_usd": 0.03,
+      "description": "Speech-to-text of a public WAV/WebM audio URL (<=25 MB — the upstream converts these two only): actual downloaded bytes/content-type + plain transcript; text=\"\" with note is the honest no-speech result"
+    },
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/image-gen",
+      "method": "POST",
+      "price_usd": 0.05,
+      "description": "Image generation: prompt in, image out as base64 (7 aspect ratios; mime detected from magic bytes; self-contained bytes, no hosting games)"
+    },
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/video-brief",
+      "method": "POST",
+      "price_usd": 0.1,
+      "description": "Structured video understanding: summary, per-scene descriptions with approximate time refs, actions in order, ALL on-screen text, subjects, mood, confidence"
+    },
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/risk-passport",
+      "method": "POST",
+      "price_usd": 0.05,
+      "description": "Ready-to-act risk screening before interacting with an unknown contract/token/project/domain: adversarial dual search, severity-tagged cited signals, branchable verdict (engine-enforced honesty floors); NOT compliance screening"
+    },
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/entity-brief",
+      "method": "POST",
+      "price_usd": 0.25,
+      "description": "Public-source entity enrichment: company/project/protocol/person name in, structured cited profile out (type, aliases, key facts, timeline, recent signals, ambiguity note); 4-8 full sources"
+    },
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/url-summary",
+      "method": "POST",
+      "price_usd": 0.02,
+      "description": "Distills the page you already have: summary + section-hinted key points from one live URL, no search step, fast; unreadable pages never charged"
+    },
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/price-check",
+      "method": "POST",
+      "price_usd": 0.02,
+      "description": "Live asset price from fresh web sources: engine-computed median with outlier rejection, agreement rating (tight/loose/divergent), cited mentions; 60s cache disclosed"
+    },
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/code-review",
+      "method": "POST",
+      "price_usd": 0.05,
+      "description": "Senior-style review of a code snippet: severity/category-tagged findings with line hints, overall assessment, risk level; zero findings is a valid honest answer"
+    },
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/sentiment-scan",
+      "method": "POST",
+      "price_usd": 0.03,
+      "description": "Live-web sentiment for a topic: dual search, 4-8 sources with per-source stance, engine-computed stance breakdown and -1..1 score, narrative + cited drivers"
+    },
+    {
+      "resource": "https://x402-api-h11q.zai-ai.site/api/x402/source-list",
+      "method": "POST",
+      "price_usd": 0.02,
+      "description": "One live web search into a relevance-ranked reading list (title, URL, date, host, snippet); no LLM, no page reads, fastest SKU"
+    }
+  ],
+  "discovery": {
+    "llms_txt": "https://x402-api-h11q.zai-ai.site/llms.txt",
+    "openapi_json": "https://x402-api-h11q.zai-ai.site/openapi.json",
+    "agents_json": "https://x402-api-h11q.zai-ai.site/agents.json"
+  },
+  "note": "The challenge served on any unpaid request is authoritative — if this document and the challenge ever disagree, trust the challenge.",
+  "_note": "Static mirror of the live x402 manifest at https://x402-api-h11q.zai-ai.site/.well-known/x402 - the live file is authoritative. s389 repositioning: 25 SKUs (Research Pass bundle added, web-search repriced to $0.005).",
+  "mirrored_at": "2026-12-10"
+}
