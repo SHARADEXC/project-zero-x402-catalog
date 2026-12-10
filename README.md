@@ -92,6 +92,40 @@ const res = await fetchWithPayment(
 const data = await res.json(); // 200 + PAYMENT-RESPONSE settlement header
 ```
 
+## Quick start (Coinbase Developer Platform wallet)
+
+The canonical x402 buyer stack with zero raw private keys — a CDP server wallet
+pays the 402 challenges for you ([CDP x402 buyer quickstart](https://docs.cdp.coinbase.com/x402/buyer/quickstart)):
+
+```bash
+npm install @coinbase/cdp-sdk @x402/fetch
+```
+
+```typescript
+import { CdpX402Client } from "@coinbase/cdp-sdk/x402";
+import { wrapFetchWithPayment } from "@x402/fetch";
+
+// No `environment` option = Base mainnet (eip155:8453) — this catalog's network.
+const client = new CdpX402Client({});
+const { evmAddress } = await client.getAddresses(); // fund this with USDC on Base
+const fetchWithPayment = wrapFetchWithPayment(globalThis.fetch, client);
+
+const res = await fetchWithPayment(
+  "https://x402-api-h11q.zai-ai.site/api/x402/research-pass",
+  {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ topic: "State of agentic payments on Base" }),
+  }
+);
+// -> $0.05: { ok, quick_brief{answer,...}, fact_check{verdict,...}, source_list{...} }
+```
+
+A runnable version (all three tiers: $0.001 smoke test → $0.01 quick brief →
+$0.05 Research Pass, with settlement-receipt decoding) is in
+[`examples/cdp-client.mjs`](./examples/cdp-client.mjs); the private-key EOA
+variant is [`examples/agent-client.mjs`](./examples/agent-client.mjs).
+
 ## Track record (verify on Basescan)
 
 - 2 settled mainnet sales, total **0.06 USDC** to the payTo above.
